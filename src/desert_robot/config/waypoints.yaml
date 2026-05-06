@@ -1,0 +1,73 @@
+# waypoints.yaml
+# GPS waypoints (x, y in world frame) for the DesertFinder robot
+# The robot will follow them in order, then stop.
+
+waypoints:
+  frame_id: "map"
+  
+  points:
+    - id: 1
+      name: "Start Zone"
+      x: 5.0
+      y: 5.0
+      yaw: 0.0           # radians, orientation when arriving
+
+    - id: 2
+      name: "North Sector"
+      x: 10.0
+      y: 20.0
+      yaw: 0.0
+
+    - id: 3
+      name: "Gold Zone Alpha"
+      x: 15.0
+      y: 22.0
+      yaw: 0.0
+
+    - id: 4
+      name: "East Sector"
+      x: 30.0
+      y: 15.0
+      yaw: 0.0
+
+    - id: 5
+      name: "Gold Zone Gamma"
+      x: 30.0
+      y: 10.0
+      yaw: 0.0
+
+    - id: 6
+      name: "South-East"
+      x: 20.0
+      y: -5.0
+      yaw: 0.0
+
+    - id: 7
+      name: "Gold Zone Epsilon"
+      x: 8.0
+      y: -12.0
+      yaw: 0.0
+
+    - id: 8
+      name: "West Sector"
+      x: -10.0
+      y: 5.0
+      yaw: 0.0
+
+    - id: 9
+      name: "Gold Zone Delta"
+      x: -20.0
+      y: 15.0
+      yaw: 0.0
+
+    - id: 10
+      name: "North-West / Gold Zone Beta"
+      x: -5.0
+      y: 35.0
+      yaw: 0.0
+
+# Navigation tolerances
+nav_params:
+  goal_tolerance_xy: 1.0        # meters - considered arrived when within this
+  goal_tolerance_yaw: 0.2       # radians
+  waypoint_pause_s: 1.0         # seconds to pause at each waypoint

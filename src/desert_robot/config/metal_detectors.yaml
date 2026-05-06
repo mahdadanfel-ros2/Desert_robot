@@ -1,0 +1,57 @@
+# metal_detectors.yaml
+# Configuration of all buried metallic objects in the simulation
+# Position must match the .world file placements
+# The metal_detector_node.py reads this file at startup
+
+metal_objects:
+  - id: 1
+    name: "Gold Nugget Alpha"
+    x: 15.0
+    y: 22.0
+    z: -0.05
+    influence_radius: 3.0       # meters - max detection range
+    max_intensity: 1.0          # max signal strength (0.0 - 1.0)
+    type: "gold"
+
+  - id: 2
+    name: "Gold Nugget Beta"
+    x: -5.0
+    y: 35.0
+    z: -0.05
+    influence_radius: 2.5
+    max_intensity: 0.85
+    type: "gold"
+
+  - id: 3
+    name: "Gold Nugget Gamma"
+    x: 30.0
+    y: 10.0
+    z: -0.05
+    influence_radius: 3.5
+    max_intensity: 1.0
+    type: "gold"
+
+  - id: 4
+    name: "Gold Nugget Delta"
+    x: -20.0
+    y: 15.0
+    z: -0.05
+    influence_radius: 2.0
+    max_intensity: 0.75
+    type: "gold"
+
+  - id: 5
+    name: "Gold Nugget Epsilon"
+    x: 8.0
+    y: -12.0
+    z: -0.05
+    influence_radius: 2.8
+    max_intensity: 0.90
+    type: "gold"
+
+# Detection parameters
+detector_params:
+  detection_threshold: 0.3       # Signal above this = positive detection
+  confirmation_duration: 2.0     # Seconds signal must stay above threshold
+  sample_rate_hz: 10.0           # Publishing frequency
+  noise_stddev: 0.02             # Simulated sensor noise

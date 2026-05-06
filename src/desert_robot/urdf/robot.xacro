@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<robot name="desert_finder" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ============================================================ -->
+  <!-- Parameters -->
+  <!-- ============================================================ -->
+  <xacro:property name="robot_mass" value="120.0"/>
+  <xacro:property name="chassis_length" value="1.2"/>
+  <xacro:property name="chassis_width" value="0.8"/>
+  <xacro:property name="chassis_height" value="0.3"/>
+  <xacro:property name="ground_clearance" value="0.35"/>
+
+  <xacro:property name="wheel_radius" value="0.175"/>
+  <xacro:property name="wheel_width" value="0.12"/>
+  <xacro:property name="wheel_mass" value="5.0"/>
+
+  <!-- Include sub-components -->
+  <xacro:include filename="$(find desert_robot)/urdf/chassis.xacro"/>
+  <xacro:include filename="$(find desert_robot)/urdf/wheels.xacro"/>
+  <xacro:include filename="$(find desert_robot)/urdf/sensors.xacro"/>
+
+  <!-- ============================================================ -->
+  <!-- Base footprint (origin) -->
+  <!-- ============================================================ -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 ${ground_clearance + wheel_radius}" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+
+  <!-- ============================================================ -->
+  <!-- Chassis -->
+  <!-- ============================================================ -->
+  <xacro:chassis
+    mass="${robot_mass - 6 * wheel_mass}"
+    length="${chassis_length}"
+    width="${chassis_width}"
+    height="${chassis_height}"/>
+
+  <!-- ============================================================ -->
+  <!-- 6 Wheels: front, middle, rear (left and right) -->
+  <!-- ============================================================ -->
+
+  <!-- Front Left -->
+  <xacro:wheel name="front_left"
+    parent="base_link"
+    x="${chassis_length/2 - 0.15}"
+    y="${chassis_width/2 + wheel_width/2}"
+    z="0"
+    direction="1"/>
+
+  <!-- Front Right -->
+  <xacro:wheel name="front_right"
+    parent="base_link"
+    x="${chassis_length/2 - 0.15}"
+    y="-${chassis_width/2 + wheel_width/2}"
+    z="0"
+    direction="-1"/>
+
+  <!-- Middle Left -->
+  <xacro:wheel name="mid_left"
+    parent="base_link"
+    x="0"
+    y="${chassis_width/2 + wheel_width/2}"
+    z="0"
+    direction="1"/>
+
+  <!-- Middle Right -->
+  <xacro:wheel name="mid_right"
+    parent="base_link"
+    x="0"
+    y="-${chassis_width/2 + wheel_width/2}"
+    z="0"
+    direction="-1"/>
+
+  <!-- Rear Left -->
+  <xacro:wheel name="rear_left"
+    parent="base_link"
+    x="-${chassis_length/2 - 0.15}"
+    y="${chassis_width/2 + wheel_width/2}"
+    z="0"
+    direction="1"/>
+
+  <!-- Rear Right -->
+  <xacro:wheel name="rear_right"
+    parent="base_link"
+    x="-${chassis_length/2 - 0.15}"
+    y="-${chassis_width/2 + wheel_width/2}"
+    z="0"
+    direction="-1"/>
+
+  <!-- ============================================================ -->
+  <!-- Sensors -->
+  <!-- ============================================================ -->
+  <xacro:camera_sensor parent="base_link" x="${chassis_length/2}" y="0" z="${chassis_height/2 + 0.05}"/>
+  <xacro:lidar_sensor parent="base_link" x="0" y="0" z="${chassis_height/2 + 0.15}"/>
+  <xacro:gps_sensor parent="base_link" x="-0.2" y="0" z="${chassis_height/2 + 0.1}"/>
+  <xacro:imu_sensor parent="base_link" x="0" y="0" z="0"/>
+  <xacro:metal_detector_sensor parent="base_link" x="0" y="0" z="-${chassis_height/2}"/>
+
+  <!-- ============================================================ -->
+  <!-- Gazebo ros2_control plugin -->
+  <!-- ============================================================ -->
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find desert_robot)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- ros2_control hardware interface -->
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="mid_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="mid_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="position"/>
+    </joint>
+  </ros2_control>
+
+</robot>
